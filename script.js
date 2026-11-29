@@ -64,7 +64,7 @@
       status.textContent = 'Excellent ! Vous avez trouvé le meilleur coup.'; status.className = 're-status correct';
       explanation.hidden = false; explanation.textContent = 'La tour élimine le pion passé noir avant sa promotion. Vous avez trouvé le coup décisif.';
     } else {
-      status.textContent = 'Ce n’est pas le meilleur coup. Observez les conséquences, puis recommencez pour chercher une autre possibilité.'; status.className = 're-status wrong';
+      status.textContent = 'Ce n’est pas le meilleur coup. Appuyez sur ← pour l’annuler et rejouer, ou observez les conséquences avant de recommencer.'; status.className = 're-status wrong';
       explanation.hidden = false; explanation.textContent = 'Votre coup ne neutralise pas suffisamment la menace du pion noir avancé. Il faut calculer son potentiel de promotion.';
     }
     evaluatePosition();
@@ -145,6 +145,18 @@
     game = new Chess(fen); selected = null; lastMove = null; attempted = false;
     status.className = 're-status'; status.textContent = 'À vous de jouer. Sélectionnez une pièce blanche puis sa case de destination.';
     evalBox.hidden = true; explanation.hidden = true; retry.disabled = true; solutionToggle.hidden = true; answer.hidden = true; solutionToggle.textContent = 'Afficher la solution'; render();
+  });
+  window.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowLeft' || !attempted || !status.classList.contains('wrong')) return;
+    event.preventDefault();
+    game.undo();
+    selected = null; lastMove = null; attempted = false;
+    if (engine) engine.postMessage('stop');
+    evalBox.hidden = true; explanation.hidden = true; retry.disabled = true;
+    solutionToggle.hidden = true; answer.hidden = true; solutionToggle.textContent = 'Afficher la solution';
+    status.className = 're-status';
+    status.textContent = 'Coup annulé. À vous de rejouer.';
+    render();
   });
   solutionToggle.addEventListener('click', () => { answer.hidden = !answer.hidden; solutionToggle.textContent = answer.hidden ? 'Afficher la solution' : 'Masquer la solution'; });
   render();
