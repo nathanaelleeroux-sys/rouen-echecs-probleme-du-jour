@@ -88,12 +88,12 @@
     const piece = game.get(cell.dataset.square);
     if (!piece || piece.color !== 'w') return;
     drag = { pointerId:event.pointerId, from:cell.dataset.square, startX:event.clientX, startY:event.clientY, moved:false };
-    try { boardEl.setPointerCapture(event.pointerId); } catch (_) {}
   });
   boardEl.addEventListener('pointermove', event => {
     if (!drag || event.pointerId !== drag.pointerId) return;
     if (!drag.moved && Math.hypot(event.clientX-drag.startX, event.clientY-drag.startY) < 5) return;
     if (!drag.moved) {
+      try { boardEl.setPointerCapture(event.pointerId); } catch (_) {}
       drag.moved = true;
       const fromCell = boardEl.querySelector('[data-square="' + drag.from + '"]');
       const piece = fromCell && fromCell.querySelector('.re-piece');
