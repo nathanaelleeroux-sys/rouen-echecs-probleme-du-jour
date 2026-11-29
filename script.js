@@ -38,7 +38,7 @@
       const piece = pieces.find(p => p.square === square);
       const cell = document.createElement('button');
       cell.type = 'button'; cell.className = 're-square ' + ((row+col)%2 ? 'dark' : 'light');
-      cell.setAttribute('aria-label', square + (piece ? ', ' + piece.type : ''));
+      cell.setAttribute('aria-label', square + (piece ? ', ' + piece.type : '')); cell.dataset.square = square;
       if (selected === square) cell.classList.add('selected');
       if (lastMove && (lastMove.from === square || lastMove.to === square)) cell.classList.add('last');
       if (piece) { const span = document.createElement('span'); span.className = 're-piece ' + (piece.color === 'w' ? 'white' : 'black'); span.textContent = symbols[piece.color][piece.type]; cell.appendChild(span); }
